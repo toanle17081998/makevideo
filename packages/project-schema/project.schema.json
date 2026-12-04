@@ -1,0 +1,284 @@
+{
+  "$defs": {
+    "Action": {
+      "enum": [
+        "idle",
+        "talk",
+        "wave",
+        "point",
+        "nod"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "Caption": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "number"
+        },
+        "text": {
+          "maxLength": 300,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "text"
+      ],
+      "title": "Caption",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "default": "Scene",
+          "maxLength": 150,
+          "title": "Title",
+          "type": "string"
+        },
+        "dialogue": {
+          "default": "",
+          "maxLength": 3000,
+          "title": "Dialogue",
+          "type": "string"
+        },
+        "duration": {
+          "default": 5,
+          "maximum": 180,
+          "minimum": 0.5,
+          "title": "Duration",
+          "type": "number"
+        },
+        "action": {
+          "$ref": "#/$defs/Action",
+          "default": "talk"
+        },
+        "background": {
+          "default": "#12313a",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Background",
+          "type": "string"
+        },
+        "characterX": {
+          "default": 0.5,
+          "maximum": 2,
+          "minimum": -1,
+          "title": "Characterx",
+          "type": "number"
+        },
+        "characterY": {
+          "default": 0.55,
+          "maximum": 2,
+          "minimum": -1,
+          "title": "Charactery",
+          "type": "number"
+        },
+        "characterScale": {
+          "default": 0.85,
+          "maximum": 3,
+          "minimum": 0.05,
+          "title": "Characterscale",
+          "type": "number"
+        },
+        "intensity": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Intensity",
+          "type": "number"
+        },
+        "speed": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 5,
+          "title": "Speed",
+          "type": "number"
+        },
+        "camera": {
+          "default": "static",
+          "pattern": "^(static|slow_zoom_in)$",
+          "title": "Camera",
+          "type": "string"
+        },
+        "transition": {
+          "default": 0.25,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Transition",
+          "type": "number"
+        },
+        "audioAssetId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audioassetid"
+        },
+        "audioDuration": {
+          "default": 0,
+          "maximum": 180,
+          "minimum": 0,
+          "title": "Audioduration",
+          "type": "number"
+        },
+        "envelope": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 20000,
+          "title": "Envelope",
+          "type": "array"
+        },
+        "captions": {
+          "items": {
+            "$ref": "#/$defs/Caption"
+          },
+          "maxItems": 200,
+          "title": "Captions",
+          "type": "array"
+        }
+      },
+      "title": "Scene",
+      "type": "object"
+    },
+    "Voice": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "default": "demo",
+          "pattern": "^(demo|openai|edge|import|vieneu|piper)$",
+          "title": "Provider",
+          "type": "string"
+        },
+        "voice": {
+          "default": "vi-VN-HoaiMyNeural",
+          "maxLength": 100,
+          "title": "Voice",
+          "type": "string"
+        },
+        "rate": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 0.5,
+          "title": "Rate",
+          "type": "number"
+        }
+      },
+      "title": "Voice",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "default": "Dự án mới",
+      "maxLength": 150,
+      "title": "Title",
+      "type": "string"
+    },
+    "prompt": {
+      "default": "",
+      "maxLength": 12000,
+      "title": "Prompt",
+      "type": "string"
+    },
+    "language": {
+      "default": "vi-VN",
+      "pattern": "^(vi-VN|en-US|de-DE)$",
+      "title": "Language",
+      "type": "string"
+    },
+    "width": {
+      "default": 1080,
+      "maximum": 3840,
+      "minimum": 128,
+      "multipleOf": 2,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "default": 1920,
+      "maximum": 3840,
+      "minimum": 128,
+      "multipleOf": 2,
+      "title": "Height",
+      "type": "integer"
+    },
+    "fps": {
+      "default": 30,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "targetDuration": {
+      "default": 30,
+      "maximum": 180,
+      "minimum": 1,
+      "title": "Targetduration",
+      "type": "number"
+    },
+    "characterId": {
+      "title": "Characterid",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "voice": {
+      "$ref": "#/$defs/Voice"
+    },
+    "allowExternal": {
+      "default": false,
+      "title": "Allowexternal",
+      "type": "boolean"
+    },
+    "isDemo": {
+      "default": false,
+      "title": "Isdemo",
+      "type": "boolean"
+    },
+    "revision": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "characterId",
+    "scenes"
+  ],
+  "title": "Project",
+  "type": "object"
+}

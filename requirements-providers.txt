@@ -1,0 +1,5 @@
+-r requirements.txt
+# Optional official AI clients and online Edge speech adapter.
+openai==2.41.0
+google-genai==2.13.0
+edge-tts==7.2.8

@@ -1,0 +1,28 @@
+.venv/
+node_modules/
+dist/
+workspace/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pyc
+test-results/
+playwright-report/
+*.egg-info/
+
+# Downloaded voice models and original artwork archives stay local.
+*.onnx
+*.onnx.json
+/mascot/*.zip
+
+# Local credentials and runtime data.
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.log

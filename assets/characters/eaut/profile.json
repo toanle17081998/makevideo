@@ -1,0 +1,16 @@
+{
+  "profileId": "eaut_mascot",
+  "name": "EAUT",
+  "status": "awaiting_original_reference_and_approval",
+  "description": "Robot hình bò chibi; đầu lớn, thân nhỏ; cyan, xanh dương đậm và trắng; sừng xanh; ăng-ten tròn vàng; tai trong hồng; mắt tròn lớn; biểu cảm thân thiện; trang phục robot; biểu tượng EAUT trước ngực.",
+  "identityRules": [
+    "Không thay đổi tỷ lệ đầu/thân, trang phục hoặc màu nhận diện.",
+    "Không sinh lại chữ/logo EAUT bằng AI; dùng asset logo gốc đã được duyệt.",
+    "Chỉ dùng pose, biểu cảm và layer được chủ sở hữu duyệt.",
+    "Fixture Orbit không phải ảnh tham chiếu EAUT."
+  ],
+  "referenceImages": [],
+  "approved": false,
+  "negativePrompt": "changed logo, altered costume, incorrect horns, changed brand colors, distorted face",
+  "note": "Profile specification only. Import original artwork to create a renderable Character; no EAUT artwork was supplied."
+}

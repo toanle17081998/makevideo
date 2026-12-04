@@ -1,0 +1,46 @@
+{
+  "title": "Học tiếng Đức cùng Mascot",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "tts": {
+    "langProviders": {
+      "vi": { "provider": "vieneu", "voice": "default", "rate": 1.0 },
+      "de": { "provider": "piper", "voice": "de_DE-thorsten-medium", "rate": 1.0 }
+    }
+  },
+  "scenes": [
+    {
+      "badge": "BÀI 1 · CHÀO HỎI",
+      "title": "Hỏi thăm bằng tiếng Đức",
+      "deText": "Hallo! Wie geht es dir?",
+      "viMeaning": "Xin chào! Bạn có khỏe không?",
+      "note": "Mẹo: Đọc chậm rõ âm 'ch' nhẹ ở cuối",
+      "action": "wave",
+      "bgFrom": "#0f172a",
+      "bgTo": "#1e3a8a",
+      "accent": "#38bdf8",
+      "segments": [
+        { "lang": "vi", "text": "Xin chào các bạn! Hôm nay chúng ta học câu hỏi thăm quen thuộc trong tiếng Đức nhé.", "pauseAfter": 0.3 },
+        { "lang": "de", "text": "Hallo! Wie geht es dir?", "rate": 0.92, "pauseAfter": 0.35 },
+        { "lang": "vi", "text": "Câu này có nghĩa là: Xin chào, bạn có khỏe không?", "pauseAfter": 0.25 }
+      ]
+    },
+    {
+      "badge": "BÀI 2 · QUÁN CÀ PHÊ",
+      "title": "Gọi đồ uống lịch sự",
+      "deText": "Einen Kaffee, bitte!",
+      "viMeaning": "Cho tôi một ly cà phê nhé!",
+      "note": "Mẹo: Thêm 'bitte' ở cuối câu để lịch sự hơn",
+      "action": "point",
+      "bgFrom": "#1e1b4b",
+      "bgTo": "#312e81",
+      "accent": "#a5b4fc",
+      "segments": [
+        { "lang": "vi", "text": "Khi vào quán cà phê ở Đức, bạn chỉ cần nói ngắn gọn thế này:", "pauseAfter": 0.3 },
+        { "lang": "de", "text": "Einen Kaffee, bitte!", "rate": 0.9, "pauseAfter": 0.35 },
+        { "lang": "vi", "text": "Rất đơn giản phải không nào? Hẹn gặp lại các bạn ở bài sau nhé!", "pauseAfter": 0.2 }
+      ]
+    }
+  ]
+}

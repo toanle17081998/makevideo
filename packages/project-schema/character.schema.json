@@ -1,0 +1,256 @@
+{
+  "$defs": {
+    "Face": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "x": {
+          "default": 200,
+          "maximum": 4000,
+          "minimum": -4000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 160,
+          "maximum": 4000,
+          "minimum": -4000,
+          "title": "Y",
+          "type": "number"
+        },
+        "eyeGap": {
+          "default": 46,
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Eyegap",
+          "type": "number"
+        },
+        "eyeY": {
+          "default": -20,
+          "maximum": 500,
+          "minimum": -500,
+          "title": "Eyey",
+          "type": "number"
+        },
+        "eyeRadius": {
+          "default": 14,
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Eyeradius",
+          "type": "number"
+        },
+        "mouthY": {
+          "default": 36,
+          "maximum": 500,
+          "minimum": -500,
+          "title": "Mouthy",
+          "type": "number"
+        },
+        "mouthWidth": {
+          "default": 30,
+          "maximum": 300,
+          "minimum": 1,
+          "title": "Mouthwidth",
+          "type": "number"
+        },
+        "color": {
+          "default": "#102734",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        }
+      },
+      "title": "Face",
+      "type": "object"
+    },
+    "Layer": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "Layer",
+          "maxLength": 100,
+          "title": "Name",
+          "type": "string"
+        },
+        "assetId": {
+          "title": "Assetid",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "role": {
+          "default": "body",
+          "pattern": "^(body|head|arm|logo|accessory)$",
+          "title": "Role",
+          "type": "string"
+        },
+        "x": {
+          "default": 200,
+          "maximum": 4000,
+          "minimum": -4000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 250,
+          "maximum": 4000,
+          "minimum": -4000,
+          "title": "Y",
+          "type": "number"
+        },
+        "pivotX": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Pivotx",
+          "type": "number"
+        },
+        "pivotY": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Pivoty",
+          "type": "number"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "scale": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Scale",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "z": {
+          "default": 0,
+          "title": "Z",
+          "type": "integer"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "assetId"
+      ],
+      "title": "Layer",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 150,
+      "title": "Name",
+      "type": "string"
+    },
+    "width": {
+      "default": 400,
+      "maximum": 4096,
+      "minimum": 32,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "default": 500,
+      "maximum": 4096,
+      "minimum": 32,
+      "title": "Height",
+      "type": "integer"
+    },
+    "description": {
+      "default": "",
+      "maxLength": 6000,
+      "title": "Description",
+      "type": "string"
+    },
+    "palette": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Palette",
+      "type": "array"
+    },
+    "identityRules": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Identityrules",
+      "type": "array"
+    },
+    "negativePrompt": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Negativeprompt",
+      "type": "string"
+    },
+    "approved": {
+      "default": false,
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "isDemo": {
+      "default": false,
+      "title": "Isdemo",
+      "type": "boolean"
+    },
+    "layers": {
+      "items": {
+        "$ref": "#/$defs/Layer"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Layers",
+      "type": "array"
+    },
+    "face": {
+      "$ref": "#/$defs/Face"
+    }
+  },
+  "required": [
+    "name",
+    "layers"
+  ],
+  "title": "Character",
+  "type": "object"
+}

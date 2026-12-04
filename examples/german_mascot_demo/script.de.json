@@ -1,0 +1,40 @@
+{
+  "title": "Deutsch lernen mit Leo",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "tts": {
+    "provider": "edge",
+    "voice": "de-DE-KatjaNeural",
+    "rate": 1.0
+  },
+  "scenes": [
+    {
+      "badge": "SZENE 1 · BEGRÜSSUNG",
+      "title": "Hallo! Wie geht es dir?",
+      "dialogue": "Hallo zusammen! Heute lernen wir drei nützliche Sätze auf Deutsch.",
+      "action": "wave",
+      "bgFrom": "#0f172a",
+      "bgTo": "#1e3a8a",
+      "accent": "#38bdf8"
+    },
+    {
+      "badge": "SZENE 2 · ALLTAG",
+      "title": "Einen Kaffee, bitte!",
+      "dialogue": "Im Café sagst du einfach: Ich hätte gern einen Kaffee, bitte.",
+      "action": "point",
+      "bgFrom": "#1e1b4b",
+      "bgTo": "#312e81",
+      "accent": "#a5b4fc"
+    },
+    {
+      "badge": "SZENE 3 · ABSCHIED",
+      "title": "Bis bald!",
+      "dialogue": "Sehr gut gemacht! Übe jeden Tag und bis zum nächsten Mal!",
+      "action": "nod",
+      "bgFrom": "#064e3b",
+      "bgTo": "#0f766e",
+      "accent": "#6ee7b7"
+    }
+  ]
+}

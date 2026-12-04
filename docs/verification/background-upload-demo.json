@@ -1,0 +1,17 @@
+{
+  "video": "workspace\\renders\\aa8c42efd3b2432890df01bc18da0688\\video.mp4",
+  "label": "UPLOAD DEMO: original offline test scenery; not AI-generated, not approved EAUT reference; local VieNeu/Piper dialogue",
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "frames": 221,
+  "videoDuration": "7.366667",
+  "audioDuration": "7.352000",
+  "streamStarts": [
+    "0.000000",
+    "0.000000"
+  ],
+  "fullDecode": "passed",
+  "upperSceneMeanDifference": 17.82,
+  "sha256": "17b46e13ceb97556b802dde6c0f1bfe95776d1271b40755e61c134558ea7ee9d"
+}
